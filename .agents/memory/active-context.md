@@ -9,16 +9,20 @@ sections rather than appending to them forever.
 -->
 
 ## Right now
-KAGENOVA is temporarily in **Maintenance / Disabled Mode** (`SITE_DISABLED = true` in `middleware.ts`). All page routes rewrite to `/maintenance` (HTTP 503) and all `/api/*` routes return HTTP 503 JSON.
+Sub-subgroups feature completed, verified with 58/58 tests, clean Next.js build, and ready to deploy.
 
 ## Last session
-- Added `app/maintenance/page.tsx` with a full-screen "KAGENOVA is Temporarily Unavailable" / "Site Paused" view.
-- Added `middleware.ts` with `export const SITE_DISABLED = true;` to intercept all routes and `/api/*` endpoints with HTTP 503.
-- Verified with `npm.cmd test` (59/59 passed), `npm.cmd run build` (clean), and browser verification on `http://localhost:3000`.
-- Pushed to `main`.
+- Extended subgroup nesting to allow exactly 1 more level: Group -> Subgroup -> Sub-subgroup (max depth 2).
+- Updated `POST /api/groups` depth validation: allows nesting under a subgroup by checking that the grandparent's parent does not exist, blocking depth > 2.
+- Updated `GET /api/groups/[slug]/subgroups` to calculate and return `parentDepth` (0, 1, or 2).
+- Updated `app/g/[slug]/page.tsx` UI: dynamic labels ("Add Subgroup" vs "Add Sub-subgroup", "Subgroups" vs "Sub-subgroups"), and completely hides subgroup creation when at depth 2.
+- Updated `DELETE /api/groups/[slug]` to cascade delete both child subgroups and grandchild sub-subgroups and all associated codes.
+- Added tests in `scripts/verify-logic.ts` validating sub-subgroup nested slug creation (`cs101--week-3--day-1`). Total 58/58 tests pass.
+- Build clean.
 
 ## Next
-- When ready to resume the website, set `SITE_DISABLED = false` in `middleware.ts` (or remove `middleware.ts` and `app/maintenance/page.tsx`) and push to `main`.
+- Optional: show parent group name/link on subgroup dashboard (breadcrumb nav).
+- Optional: subgroup count shown on landing page group cards.
 
 ## Open questions
 - None currently.
